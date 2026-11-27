@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules
+dist
+build/
+.dart_tool/
+.gradle/
+
+# Local environment & temporary files
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# Debug APKs & signing credentials (never commit secrets or debug binaries)
+*debug*.apk
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+service-account*.json
+google-credentials*.json
+
+# Keep public/released-apps/ trackable for production release APKs
+!public/released-apps/
+!public/released-apps/**/*.apk
