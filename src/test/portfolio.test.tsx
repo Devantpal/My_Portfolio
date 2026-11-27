@@ -81,7 +81,7 @@ describe('Career positioning & public projects audit', () => {
     expect(JSON.stringify(skillGroups).toLowerCase()).not.toContain('flutter');
   });
 
-  it('renders Hero with IT Operations & Cloud positioning and dynamic project count stat', () => {
+  it('renders Hero with minimal IT Operations & Cloud positioning and primary CTAs', () => {
     render(
       <MemoryRouter>
         <HeroSection />
@@ -89,7 +89,9 @@ describe('Career positioning & public projects audit', () => {
     );
 
     expect(screen.getByText('IT Operations • Cloud • Infrastructure')).toBeInTheDocument();
-    expect(screen.getByText('8')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Hi, I'm Devant Pal\./i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View Projects/i })).toHaveAttribute('href', '/projects');
+    expect(screen.getByRole('link', { name: /Contact Me/i })).toHaveAttribute('href', '#contact');
     expect(screen.queryByText('16')).not.toBeInTheDocument();
   });
 
@@ -176,8 +178,9 @@ describe('DownloadButton & Apps section', () => {
 
     expect(screen.getByText("Devil's Smartroom")).toBeInTheDocument();
     expect(screen.getByText('V A A N I')).toBeInTheDocument();
-    expect(screen.queryByText('DEV Assistant / Aarvi AI')).not.toBeInTheDocument();
-    expect(screen.queryByText('FlatMaates')).not.toBeInTheDocument();
+    expect(screen.getByText('DEV Assistant / Aarvi AI')).toBeInTheDocument();
+    expect(screen.getByText('FlatMaates')).toBeInTheDocument();
+    expect(screen.getAllByText('APK Coming Soon')).toHaveLength(2);
     expect(screen.getByText('56.4 MB')).toBeInTheDocument();
     expect(screen.getByText('90.5 MB')).toBeInTheDocument();
 

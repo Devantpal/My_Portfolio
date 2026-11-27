@@ -1,19 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Terminal, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { projectsData } from '../../data/projects';
 import { EASE_OUT_EXPO } from '../../lib/motion';
 
 const NAV_ITEMS = [
-  { label: 'Home', id: 'hero' },
   { label: 'About', id: 'about' },
-  { label: 'Skills', id: 'skills' },
   { label: 'Experience', id: 'experience' },
+  { label: 'Skills', id: 'skills' },
   { label: 'Projects', id: 'projects' },
   { label: 'Apps', id: 'downloads' },
-  { label: 'Education', id: 'education' },
-  { label: 'Certifications', id: 'certifications' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -28,7 +24,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 28);
+      setIsScrolled(window.scrollY > 24);
       if (!isHome) return;
 
       const offset = 140;
@@ -88,13 +84,13 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-250 ${
           isScrolled
-            ? 'border-b border-[#00d4ff]/15 bg-[#050810]/85 py-3 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-            : 'border-b border-transparent bg-[#050810]/30 py-4 backdrop-blur-sm'
+            ? 'border-b border-white/[0.07] bg-[#050810]/85 py-3 backdrop-blur-xl'
+            : 'border-b border-transparent bg-transparent py-4'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1160px] items-center justify-between px-5 sm:px-6 lg:px-8">
           <Link
             to="/"
             onClick={(e) => {
@@ -103,17 +99,12 @@ export const Navbar: React.FC = () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            className="group flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff] rounded-lg px-1"
+            className="rounded-md font-display text-base font-bold tracking-tight text-[#e8f0ff] transition-colors hover:text-[#00d4ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff] sm:text-lg"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00d4ff]/30 bg-[#00d4ff]/10 text-[#00d4ff] transition-transform duration-200 group-hover:scale-105">
-              <Terminal className="h-4 w-4" />
-            </span>
-            <span className="font-display text-lg font-bold tracking-tight text-[#e8f0ff] sm:text-xl">
-              DEVANT <span className="text-[#00d4ff]">PAL</span>
-            </span>
+            Devant Pal
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const active = isHome && activeSection === item.id;
               return (
@@ -121,30 +112,23 @@ export const Navbar: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative rounded-md px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
                     active ? 'text-[#00d4ff]' : 'text-[#8fa4c8] hover:text-[#e8f0ff]'
                   }`}
                 >
                   {item.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                      className="absolute right-2 bottom-0 left-2 h-[2px] rounded-full bg-gradient-to-r from-[#00d4ff] to-[#00ffcc]"
-                    />
-                  )}
                 </button>
               );
             })}
             <Link
               to="/projects"
-              className={`ml-2 rounded-lg border px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all ${
+              className={`ml-3 rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                 location.pathname.startsWith('/projects')
-                  ? 'border-[#00ffcc]/50 bg-[#00ffcc]/15 text-[#00ffcc]'
-                  : 'border-[#00d4ff]/30 bg-[#00d4ff]/10 text-[#00d4ff] hover:border-[#00d4ff]/60 hover:bg-[#00d4ff]/20'
+                  ? 'border-[#00d4ff]/50 bg-[#00d4ff]/15 text-[#00d4ff]'
+                  : 'border-white/15 bg-white/[0.03] text-[#e8f0ff] hover:border-[#00d4ff]/40 hover:text-[#00d4ff]'
               }`}
             >
-              All Projects
+              Projects
             </Link>
           </nav>
 
@@ -153,9 +137,9 @@ export const Navbar: React.FC = () => {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-[#080d1a] text-[#e8f0ff] transition-colors hover:border-[#00d4ff]/40 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#080d1a] text-[#e8f0ff] transition-colors hover:border-[#00d4ff]/40 md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </header>
@@ -163,11 +147,11 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#050810]/96 px-6 pt-24 pb-10 backdrop-blur-xl lg:hidden overflow-y-auto"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#050810]/96 px-6 pt-24 pb-10 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-2">
               {NAV_ITEMS.map((item) => {
@@ -177,10 +161,10 @@ export const Navbar: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left font-mono text-sm tracking-wider uppercase transition-colors ${
+                    className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-colors ${
                       active
                         ? 'border-[#00d4ff]/40 bg-[#00d4ff]/10 text-[#00d4ff]'
-                        : 'border-slate-800/70 bg-[#080d1a]/70 text-[#8fa4c8]'
+                        : 'border-white/[0.07] bg-[#080d1a]/60 text-[#8fa4c8]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -190,13 +174,13 @@ export const Navbar: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3">
+            <div className="mt-6">
               <Link
                 to="/projects"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center rounded-xl border border-[#00ffcc]/40 bg-[#00ffcc]/12 px-5 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#00ffcc] uppercase"
+                className="flex items-center justify-center rounded-xl border border-[#00d4ff]/40 bg-[#00d4ff]/10 px-5 py-3.5 font-mono text-xs font-medium tracking-wider text-[#00d4ff] uppercase"
               >
-                Explore All {projectsData.length} Projects
+                Explore All Projects
               </Link>
             </div>
           </motion.div>
