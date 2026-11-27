@@ -137,15 +137,26 @@ describe('Career positioning & public projects audit', () => {
 });
 
 describe('ProjectsShowcase filtering & search across 8 projects', () => {
-  it('renders Main Infrastructure Showcase (4) + More Projects (4) and filters/searches cleanly', async () => {
+  it('renders unified 8-project grid in order and filters/searches cleanly', async () => {
     render(
       <MemoryRouter>
         <ProjectsShowcase showFeaturedSpotlight={false} />
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Main Infrastructure Showcase \(4\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/More Projects \(4\)/i)).toBeInTheDocument();
+    const headings = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(headings).toEqual([
+      'Enterprise CloudShield',
+      'Cloud Based Secure Wallet',
+      'HeartLyf',
+      'DEV Assistant / Aarvi AI',
+      'AeroSaffron',
+      "Devil's Smartroom",
+      'V A A N I',
+      'FlatMaates',
+    ]);
+    expect(screen.queryByText(/Main Infrastructure Showcase/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/More Projects/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /SECURITY/i }));
     expect(screen.getByText('Enterprise CloudShield')).toBeInTheDocument();

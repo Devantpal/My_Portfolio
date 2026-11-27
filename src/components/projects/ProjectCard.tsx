@@ -63,7 +63,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, compact = fal
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <h3 className="font-display text-lg font-semibold tracking-tight text-[#e8f0ff] transition-colors duration-200 group-hover:text-[#00d4ff] sm:text-xl">
           <Link to={`/projects/${project.id}`} className="focus:outline-none">
             {project.title}

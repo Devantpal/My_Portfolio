@@ -23,16 +23,6 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const featuredProjects = useMemo(
-    () => projectsData.filter((p) => p.featured),
-    []
-  );
-
-  const moreProjects = useMemo(
-    () => projectsData.filter((p) => !p.featured),
-    []
-  );
-
   const categoryCounts = useMemo(() => {
     const counts: Record<ProjectCategory, number> = {
       ALL: projectsData.length,
@@ -68,8 +58,6 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
       );
     });
   }, [searchQuery, selectedCategory]);
-
-  const isDefaultAllView = selectedCategory === 'ALL' && searchQuery.trim() === '';
 
   return (
     <section id="projects" className="relative z-10 px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
@@ -172,39 +160,11 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
               Reset Filters
             </button>
           </div>
-        ) : isDefaultAllView ? (
-          <div className="space-y-14">
-            <div>
-              <h3 className="mb-5 font-mono text-xs font-medium tracking-[0.18em] text-[#8fa4c8] uppercase">
-                Main Infrastructure Showcase ({featuredProjects.length})
-              </h3>
-              <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <AnimatePresence mode="popLayout">
-                  {featuredProjects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
-                  ))}
-                </AnimatePresence>
-              </motion.div>
-            </div>
-
-            <div>
-              <h3 className="mb-5 font-mono text-xs font-medium tracking-[0.18em] text-[#8fa4c8] uppercase">
-                More Projects ({moreProjects.length})
-              </h3>
-              <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <AnimatePresence mode="popLayout">
-                  {moreProjects.map((project) => (
-                    <ProjectCard key={project.id} project={project} compact />
-                  ))}
-                </AnimatePresence>
-              </motion.div>
-            </div>
-          </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+                <ProjectCard key={project.id} project={project} compact />
               ))}
             </AnimatePresence>
           </motion.div>
