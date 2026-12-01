@@ -413,13 +413,23 @@ export const projectsData: Project[] = [
     id: 'flatmaates',
     number: '08',
     title: 'FlatMaates',
-    tagline: 'Shared Living & Flatmate Coordination Platform (In Development)',
+    tagline: 'Shared Living & Flatmate Coordination Platform',
     categories: ['INFRASTRUCTURE', 'CLOUD', 'AUTOMATION'],
     featured: false,
     isMobileApp: true,
-    status: 'IN DEVELOPMENT',
+    status: 'COMPLETED',
+    download: {
+      platform: appReleases.flatmaates.platform,
+      format: appReleases.flatmaates.format,
+      url: publicConfig.apkUrls.flatmaates,
+      version: appReleases.flatmaates.version,
+      size: appReleases.flatmaates.size,
+      updated: appReleases.flatmaates.releaseDate,
+      buildType: appReleases.flatmaates.buildType,
+      notes: appReleases.flatmaates.notes,
+    },
     description:
-      'Shared living and flatmate operations platform currently in active development, designed to streamline shared expenses, chore schedules, household inventory, and automated reminders for shared accommodations.',
+      'Shared living and flatmate operations platform designed to streamline shared expenses, chore schedules, household inventory, and automated reminders for shared accommodations.',
     technologies: [
       'Cloud Backend',
       'REST APIs',
@@ -440,17 +450,17 @@ export const projectsData: Project[] = [
       'Shared expense ledger and automated split reconciliation across flatmates',
       'Recurring chore rotation and household task status tracking',
       'Shared grocery and household inventory management',
-      'Production Android APK currently in development (APK Coming Soon)',
+      'Signed Android Release APK available for direct download',
     ],
     details: {
       overview:
-        'FlatMaates is an active-development shared living coordination platform built to simplify day-to-day flatmate operations without spreadsheets or scattered chat threads.',
+        'FlatMaates is a shared living coordination platform built to simplify day-to-day flatmate operations without spreadsheets or scattered chat threads.',
       problem:
         'Shared apartments often struggle with fragmented expense tracking, forgotten chores, and unclear household supply ownership.',
       solution:
         'Unifying flatmate expense splits, chore rotations, and shared inventory into a single role-scoped mobile workflow backed by cloud sync.',
       result:
-        'Currently in active development; production Android APK release is planned for an upcoming milestone.',
+        'Released Android APK (v1.0.0, 69.0 MB) available directly via /released-apps/flatmaates/flatmaates.apk.',
     },
   },
 ];

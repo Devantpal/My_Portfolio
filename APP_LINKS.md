@@ -20,4 +20,4 @@ Single source of truth for all verified portfolio, repository, live demo, and AP
 | AeroSaffron | https://devantpal.in/projects/aerosaffron | https://github.com/Devantpal/Aerosaffron_2.O | https://aerosaffron-2-o.vercel.app | — |
 | Devil's Smartroom | https://devantpal.in/projects/devils-smartroom | — | — | https://devantpal.in/released-apps/devil-smartroom/devil-smartroom.apk |
 | V A A N I | https://devantpal.in/projects/vaani | — | — | https://devantpal.in/released-apps/vaani/vaani.apk |
-| FlatMaates | https://devantpal.in/projects/flatmaates | — | — | Coming Soon (In Development) |
+| FlatMaates | https://devantpal.in/projects/flatmaates | — | — | https://devantpal.in/released-apps/flatmaates/flatmaates.apk |

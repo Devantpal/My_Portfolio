@@ -26,17 +26,23 @@ Central release registry for APKs distributed through the portfolio website.
 - Status: Released
 - Release Notes: Initial public release (v1.0.0, versionCode 1, 90.5 MB)
 
+### FlatMaates
+
+- App Name: FlatMaates
+- Version: 1.0.0
+- Version Code: 1
+- Release Date: 2026-12-01
+- APK File: `public/released-apps/flatmaates/flatmaates.apk`
+- Website Download URL: `/released-apps/flatmaates/flatmaates.apk`
+- Status: Released
+- Size: 69.0 MB (72,365,299 bytes)
+- Release Notes: Initial public release (v1.0.0, versionCode 1, 69.0 MB)
+
 ## Coming Soon / In Development
 
 ### Aarvi AI
 
 - App Name: DEV Assistant / Aarvi AI
-- Status: In Development
-- APK Status: APK Coming Soon (no active release APK yet)
-
-### FlatMaates
-
-- App Name: FlatMaates
 - Status: In Development
 - APK Status: APK Coming Soon (no active release APK yet)
 
@@ -46,6 +52,7 @@ Central release registry for APKs distributed through the portfolio website.
 |---|---:|---:|---|---|---|
 | Devil's Smartroom | 1.1.0 | 2 | 2026-11-26 | Released | Initial public release build |
 | V A A N I | 1.0.0 | 1 | 2026-11-27 | Released | Initial public release (90.5 MB) |
+| FlatMaates | 1.0.0 | 1 | 2026-12-01 | Released | Initial public release (69.0 MB) |
 
 ## How to Update an App
 

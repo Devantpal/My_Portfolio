@@ -1,4 +1,4 @@
-export type AppReleaseId = 'devils-smartroom' | 'vaani';
+export type AppReleaseId = 'devils-smartroom' | 'vaani' | 'flatmaates';
 
 export interface AppReleaseInfo {
   id: AppReleaseId;
@@ -63,6 +63,25 @@ export const appReleases: Record<AppReleaseId, AppReleaseInfo> = {
       : 'Pending Release',
     releaseNotes: 'Initial public release (v1.0.0, versionCode 1).',
     notes: 'Signed Android Release APK hosted via /released-apps/vaani/vaani.apk.',
+  },
+  flatmaates: {
+    id: 'flatmaates',
+    projectId: 'flatmaates',
+    appName: 'FlatMaates',
+    platform: 'Android',
+    format: 'APK',
+    version: '1.0.0',
+    versionCode: 1,
+    releaseDate: '2026-12-01',
+    size: '69.0 MB',
+    buildType: 'Release APK',
+    apkPath: '/released-apps/flatmaates/flatmaates.apk',
+    productionUrl: 'https://devantpal.in/released-apps/flatmaates/flatmaates.apk',
+    status: isReleaseApkPresent('/released-apps/flatmaates/flatmaates.apk')
+      ? 'Released'
+      : 'Pending Release',
+    releaseNotes: 'Initial public release (v1.0.0, versionCode 1).',
+    notes: 'Signed Android Release APK hosted via /released-apps/flatmaates/flatmaates.apk.',
   },
 };
 

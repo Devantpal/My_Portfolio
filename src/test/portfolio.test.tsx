@@ -101,6 +101,7 @@ describe('Career positioning & public projects audit', () => {
     ).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/devil-smartroom/devil-smartroom.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/vaani/vaani.apk')).toBe(true);
+    expect(isSafeApkDownloadUrl('/released-apps/flatmaates/flatmaates.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/../secret.apk')).toBe(false);
     expect(isSafeApkDownloadUrl('/downloads/vaani-v1.0.0.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('http://example.com/app.apk')).toBe(false);
@@ -116,12 +117,14 @@ describe('Career positioning & public projects audit', () => {
     expect(isSafeApkDownloadUrl('')).toBe(false);
   });
 
-  it('has valid centralized release metadata for the 2 active APK apps (Devil\'s Smartroom & V A A N I)', () => {
-    expect(appReleasesList).toHaveLength(2);
+  it('has valid centralized release metadata for the 3 active APK apps (Devil\'s Smartroom, V A A N I & FlatMaates)', () => {
+    expect(appReleasesList).toHaveLength(3);
     expect(appReleases['devils-smartroom'].apkPath).toBe(
       '/released-apps/devil-smartroom/devil-smartroom.apk'
     );
     expect(appReleases.vaani.apkPath).toBe('/released-apps/vaani/vaani.apk');
+    expect(appReleases.flatmaates.apkPath).toBe('/released-apps/flatmaates/flatmaates.apk');
+    expect(isReleaseApkPresent(appReleases.flatmaates.apkPath)).toBe(true);
 
     for (const release of appReleasesList) {
       expect(release.apkPath.endsWith('.apk')).toBe(true);
@@ -180,7 +183,7 @@ describe('ProjectsShowcase filtering & search across 8 projects', () => {
 });
 
 describe('DownloadButton & Apps section', () => {
-  it('renders only active APK releases (Devil\'s Smartroom & V A A N I) and excludes in-development apps', () => {
+  it('renders 3 active APK releases (Devil\'s Smartroom, V A A N I & FlatMaates) and keeps Aarvi AI as Coming Soon', () => {
     render(
       <MemoryRouter>
         <DownloadsSection />
@@ -189,17 +192,18 @@ describe('DownloadButton & Apps section', () => {
 
     expect(screen.getByText("Devil's Smartroom")).toBeInTheDocument();
     expect(screen.getByText('V A A N I')).toBeInTheDocument();
-    expect(screen.getByText('DEV Assistant / Aarvi AI')).toBeInTheDocument();
     expect(screen.getByText('FlatMaates')).toBeInTheDocument();
-    expect(screen.getAllByText('APK Coming Soon')).toHaveLength(2);
+    expect(screen.getByText('DEV Assistant / Aarvi AI')).toBeInTheDocument();
+    expect(screen.getAllByText('APK Coming Soon')).toHaveLength(1);
     expect(screen.getByText('56.4 MB')).toBeInTheDocument();
     expect(screen.getByText('90.5 MB')).toBeInTheDocument();
+    expect(screen.getByText('69.0 MB')).toBeInTheDocument();
 
     const expectedActiveCount = appReleasesList.filter((r) => isReleaseApkPresent(r.apkPath)).length;
-    expect(expectedActiveCount).toBe(2);
+    expect(expectedActiveCount).toBe(3);
 
     const activeButtons = screen.queryAllByRole('button', { name: /Download APK/i });
-    expect(activeButtons).toHaveLength(2);
+    expect(activeButtons).toHaveLength(3);
     activeButtons.forEach((btn) => expect(btn).toBeEnabled());
   });
 
@@ -260,7 +264,7 @@ describe('ProjectDetailPage routing', () => {
     );
   });
 
-  it('renders Aarvi AI and FlatMaates as IN DEVELOPMENT with APK Coming Soon and no active APK button', () => {
+  it('renders Aarvi AI as IN DEVELOPMENT (APK Coming Soon) and FlatMaates as COMPLETED with active Download APK', () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={['/projects/aarvi-ai']}>
         <Routes>
@@ -282,9 +286,11 @@ describe('ProjectDetailPage routing', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('heading', { name: 'FlatMaates' })).toBeInTheDocument();
-    expect(screen.getByText('IN DEVELOPMENT')).toBeInTheDocument();
-    expect(screen.getByText('APK Coming Soon')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Download APK/i })).not.toBeInTheDocument();
+    expect(screen.getByText('COMPLETED')).toBeInTheDocument();
+    const flatmaatesDlButtons = screen.getAllByRole('button', { name: /Download APK/i });
+    expect(flatmaatesDlButtons.length).toBeGreaterThanOrEqual(1);
+    flatmaatesDlButtons.forEach((btn) => expect(btn).toBeEnabled());
+    expect(screen.queryByText('APK Coming Soon')).not.toBeInTheDocument();
   });
 
   it('renders graceful not-found state for retired or unknown project ids and unknown routes', () => {

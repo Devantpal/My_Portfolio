@@ -112,5 +112,9 @@ export const publicConfig = {
       import.meta.env.VITE_DEVILS_ROOM_APK_URL,
       appReleases['devils-smartroom'].apkPath
     ),
+    flatmaates: resolveApkDownloadUrl(
+      import.meta.env.VITE_FLATMAATES_APK_URL,
+      appReleases.flatmaates.apkPath
+    ),
   },
 } as const;
