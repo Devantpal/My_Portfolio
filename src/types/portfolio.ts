@@ -27,6 +27,7 @@ export interface ProjectDownload {
   updated?: string;
   buildType: string;
   notes?: string;
+  betaTesting?: ProjectDownload;
 }
 
 export interface ArchitectureNode {

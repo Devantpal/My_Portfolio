@@ -422,12 +422,24 @@ export const projectsData: Project[] = [
     download: {
       platform: appReleases.flatmaates.platform,
       format: appReleases.flatmaates.format,
-      url: publicConfig.apkUrls.flatmaates,
+      url: publicConfig.apkUrls.flatmaatesProduction,
       version: appReleases.flatmaates.version,
       size: appReleases.flatmaates.size,
       updated: appReleases.flatmaates.releaseDate,
       buildType: appReleases.flatmaates.buildType,
       notes: appReleases.flatmaates.notes,
+      betaTesting: appReleases.flatmaates.betaTesting
+        ? {
+            platform: appReleases.flatmaates.platform,
+            format: appReleases.flatmaates.format,
+            url: publicConfig.apkUrls.flatmaatesTesting,
+            version: appReleases.flatmaates.betaTesting.version,
+            size: appReleases.flatmaates.betaTesting.size,
+            updated: appReleases.flatmaates.betaTesting.releaseDate,
+            buildType: appReleases.flatmaates.betaTesting.buildType,
+            notes: appReleases.flatmaates.betaTesting.notes,
+          }
+        : undefined,
     },
     description:
       'Shared living and flatmate operations platform designed to streamline shared expenses, chore schedules, household inventory, and automated reminders for shared accommodations.',
@@ -461,7 +473,7 @@ export const projectsData: Project[] = [
       solution:
         'Unifying flatmate expense splits, chore rotations, and shared inventory into a single role-scoped mobile workflow backed by cloud sync.',
       result:
-        'Released Android APK (v1.0.0, 69.0 MB) available directly via /released-apps/flatmaates/flatmaates.apk.',
+        'Released Android Production APK (v1.0.0, 69.7 MB) and Beta Testing APK (v1.0.0, 69.7 MB) available via /released-apps/flatmaates/.',
     },
   },
 ];

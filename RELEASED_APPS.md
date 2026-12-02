@@ -26,17 +26,37 @@ Central release registry for APKs distributed through the portfolio website.
 - Status: Released
 - Release Notes: Initial public release (v1.0.0, versionCode 1, 90.5 MB)
 
-### FlatMaates
+### FlatMaates (Production — Main Release)
 
 - App Name: FlatMaates
+- Channel: Production
+- Package ID: `com.flatmaates.flatmaates`
 - Version: 1.0.0
-- Version Code: 1
-- Release Date: 2026-12-01
-- APK File: `public/released-apps/flatmaates/flatmaates.apk`
-- Website Download URL: `/released-apps/flatmaates/flatmaates.apk`
+- Version Code: 2
+- Release Date: 2026-12-02
+- APK File: `public/released-apps/flatmaates/flatmaates-production.apk`
+- Website Download URL: `/released-apps/flatmaates/flatmaates-production.apk`
+- Production URL: `https://devantpal.in/released-apps/flatmaates/flatmaates-production.apk`
 - Status: Released
-- Size: 69.0 MB (72,365,299 bytes)
-- Release Notes: Initial public release (v1.0.0, versionCode 1, 69.0 MB)
+- Size: 69.7 MB (73,054,139 bytes)
+- SHA-256: `BC21366308257C32975AA862A53DAB7EC4E466710007C84E355B170ED938AF49`
+- Release Notes: Production release (v1.0.0, versionCode 2, 69.7 MB)
+
+### FlatMaates (Beta / Testing)
+
+- App Name: FlatMaates Test
+- Channel: Beta / Testing
+- Package ID: `com.flatmaates.flatmaates.test`
+- Version: 1.0.0
+- Version Code: 2
+- Release Date: 2026-12-02
+- APK File: `public/released-apps/flatmaates/flatmaates-testing.apk`
+- Website Download URL: `/released-apps/flatmaates/flatmaates-testing.apk`
+- Production URL: `https://devantpal.in/released-apps/flatmaates/flatmaates-testing.apk`
+- Status: Released (Beta Testing)
+- Size: 69.7 MB (73,053,995 bytes)
+- SHA-256: `FA92CB37F4B7856BBF0ED4AE7C6CE54C4B08418724FE96613D2B127B6814F4BF`
+- Release Notes: Beta testing APK build (v1.0.0, versionCode 2, 69.7 MB)
 
 ## Coming Soon / In Development
 
@@ -48,11 +68,12 @@ Central release registry for APKs distributed through the portfolio website.
 
 ## Version History
 
-| App | Version | Version Code | Release Date | Status | Notes |
-|---|---:|---:|---|---|---|
-| Devil's Smartroom | 1.1.0 | 2 | 2026-11-26 | Released | Initial public release build |
-| V A A N I | 1.0.0 | 1 | 2026-11-27 | Released | Initial public release (90.5 MB) |
-| FlatMaates | 1.0.0 | 1 | 2026-12-01 | Released | Initial public release (69.0 MB) |
+| App | Channel | Version | Version Code | Release Date | Status | Notes |
+|---|---|---:|---:|---|---|---|
+| Devil's Smartroom | Production | 1.1.0 | 2 | 2026-11-26 | Released | Initial public release build |
+| V A A N I | Production | 1.0.0 | 1 | 2026-11-27 | Released | Initial public release (90.5 MB) |
+| FlatMaates | Production | 1.0.0 | 2 | 2026-12-02 | Released | Production APK (69.7 MB) |
+| FlatMaates Test | Beta Testing | 1.0.0 | 2 | 2026-12-02 | Released (Beta) | Testing APK (69.7 MB) |
 
 ## How to Update an App
 

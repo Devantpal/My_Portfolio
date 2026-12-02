@@ -169,12 +169,31 @@ export const ProjectDetailPage: React.FC = () => {
               )}
 
               {project.download ? (
-                <DownloadButton
-                  title={project.title}
-                  download={project.download}
-                  label="Download APK"
-                  className="px-5 py-3"
-                />
+                project.download.betaTesting ? (
+                  <>
+                    <DownloadButton
+                      title={`${project.title} Production`}
+                      download={project.download}
+                      label="Download Main APK"
+                      variant="primary"
+                      className="px-5 py-3"
+                    />
+                    <DownloadButton
+                      title={`${project.title} Beta Testing`}
+                      download={project.download.betaTesting}
+                      label="Download Testing APK"
+                      variant="secondary"
+                      className="px-5 py-3"
+                    />
+                  </>
+                ) : (
+                  <DownloadButton
+                    title={project.title}
+                    download={project.download}
+                    label="Download APK"
+                    className="px-5 py-3"
+                  />
+                )
               ) : (
                 project.isMobileApp && (
                   <span
@@ -225,7 +244,9 @@ export const ProjectDetailPage: React.FC = () => {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="font-mono text-xs tracking-wider text-[#00ffcc] uppercase">
-                  Application Package Metadata
+                  {project.download.betaTesting
+                    ? 'Main Release · Production APK'
+                    : 'Application Package Metadata'}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-[#8fa4c8]">
                   <span>Platform: {project.download.platform}</span>
@@ -239,14 +260,49 @@ export const ProjectDetailPage: React.FC = () => {
                 )}
               </div>
 
-              {project.download && (
-                <DownloadButton
-                  title={project.title}
-                  download={project.download}
-                  label={`Download ${project.download.format}`}
-                />
-              )}
+              <DownloadButton
+                title={
+                  project.download.betaTesting
+                    ? `${project.title} Production`
+                    : project.title
+                }
+                download={project.download}
+                label={
+                  project.download.betaTesting
+                    ? 'Download Main APK'
+                    : `Download ${project.download.format}`
+                }
+              />
             </div>
+
+            {project.download.betaTesting && (
+              <div className="mt-5 flex flex-col gap-4 border-t border-slate-800/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="font-mono text-xs tracking-wider text-amber-300 uppercase">
+                    Beta Testing · Testing APK
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-[#8fa4c8]">
+                    <span>Platform: {project.download.betaTesting.platform}</span>
+                    <span>Format: {project.download.betaTesting.format}</span>
+                    <span>Version: v{project.download.betaTesting.version}</span>
+                    <span>Size: {project.download.betaTesting.size}</span>
+                    <span>Build: {project.download.betaTesting.buildType}</span>
+                  </div>
+                  {project.download.betaTesting.notes && (
+                    <p className="mt-2 text-xs text-[#7a90b8]">
+                      {project.download.betaTesting.notes}
+                    </p>
+                  )}
+                </div>
+
+                <DownloadButton
+                  title={`${project.title} Beta Testing`}
+                  download={project.download.betaTesting}
+                  label="Download Testing APK"
+                  variant="secondary"
+                />
+              </div>
+            )}
           </motion.div>
         )}
 

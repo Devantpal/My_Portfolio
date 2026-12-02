@@ -118,7 +118,8 @@ describe('Career positioning & public projects audit', () => {
     ).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/devil-smartroom/devil-smartroom.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/vaani/vaani.apk')).toBe(true);
-    expect(isSafeApkDownloadUrl('/released-apps/flatmaates/flatmaates.apk')).toBe(true);
+    expect(isSafeApkDownloadUrl('/released-apps/flatmaates/flatmaates-production.apk')).toBe(true);
+    expect(isSafeApkDownloadUrl('/released-apps/flatmaates/flatmaates-testing.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('/released-apps/../secret.apk')).toBe(false);
     expect(isSafeApkDownloadUrl('/downloads/vaani-v1.0.0.apk')).toBe(true);
     expect(isSafeApkDownloadUrl('http://example.com/app.apk')).toBe(false);
@@ -140,8 +141,12 @@ describe('Career positioning & public projects audit', () => {
       '/released-apps/devil-smartroom/devil-smartroom.apk'
     );
     expect(appReleases.vaani.apkPath).toBe('/released-apps/vaani/vaani.apk');
-    expect(appReleases.flatmaates.apkPath).toBe('/released-apps/flatmaates/flatmaates.apk');
+    expect(appReleases.flatmaates.apkPath).toBe('/released-apps/flatmaates/flatmaates-production.apk');
     expect(isReleaseApkPresent(appReleases.flatmaates.apkPath)).toBe(true);
+    expect(appReleases.flatmaates.betaTesting?.apkPath).toBe(
+      '/released-apps/flatmaates/flatmaates-testing.apk'
+    );
+    expect(isReleaseApkPresent(appReleases.flatmaates.betaTesting!.apkPath)).toBe(true);
 
     for (const release of appReleasesList) {
       expect(release.apkPath.endsWith('.apk')).toBe(true);
@@ -214,13 +219,15 @@ describe('DownloadButton & Apps section', () => {
     expect(screen.getAllByText('APK Coming Soon')).toHaveLength(1);
     expect(screen.getByText('56.4 MB')).toBeInTheDocument();
     expect(screen.getByText('90.5 MB')).toBeInTheDocument();
-    expect(screen.getByText('69.0 MB')).toBeInTheDocument();
+    expect(screen.getByText('69.7 MB')).toBeInTheDocument();
+    expect(screen.getByText('Production')).toBeInTheDocument();
+    expect(screen.getByText('Beta Testing')).toBeInTheDocument();
 
     const expectedActiveCount = appReleasesList.filter((r) => isReleaseApkPresent(r.apkPath)).length;
     expect(expectedActiveCount).toBe(3);
 
     const activeButtons = screen.queryAllByRole('button', { name: /Download APK/i });
-    expect(activeButtons).toHaveLength(3);
+    expect(activeButtons).toHaveLength(4);
     activeButtons.forEach((btn) => expect(btn).toBeEnabled());
   });
 
@@ -304,9 +311,11 @@ describe('ProjectDetailPage routing', () => {
     );
     expect(screen.getByRole('heading', { name: 'FlatMaates' })).toBeInTheDocument();
     expect(screen.getByText('COMPLETED')).toBeInTheDocument();
-    const flatmaatesDlButtons = screen.getAllByRole('button', { name: /Download APK/i });
-    expect(flatmaatesDlButtons.length).toBeGreaterThanOrEqual(1);
-    flatmaatesDlButtons.forEach((btn) => expect(btn).toBeEnabled());
+    const mainDlButtons = screen.getAllByRole('button', { name: /Download Main APK/i });
+    const testingDlButtons = screen.getAllByRole('button', { name: /Download Testing APK/i });
+    expect(mainDlButtons.length).toBeGreaterThanOrEqual(2);
+    expect(testingDlButtons.length).toBeGreaterThanOrEqual(2);
+    [...mainDlButtons, ...testingDlButtons].forEach((btn) => expect(btn).toBeEnabled());
     expect(screen.queryByText('APK Coming Soon')).not.toBeInTheDocument();
   });
 

@@ -9,6 +9,7 @@ interface DownloadButtonProps {
   title: string;
   download?: ProjectDownload;
   label?: string;
+  variant?: 'primary' | 'secondary';
   className?: string;
 }
 
@@ -16,6 +17,7 @@ export const DownloadButton: React.FC<DownloadButtonProps> = ({
   title,
   download,
   label = 'Download APK',
+  variant = 'primary',
   className = '',
 }) => {
   const [state, setState] = useState<DownloadState>('idle');
@@ -63,11 +65,16 @@ export const DownloadButton: React.FC<DownloadButtonProps> = ({
     }, 320);
   };
 
+  const variantClasses =
+    variant === 'secondary'
+      ? 'border-amber-400/35 bg-amber-500/10 text-amber-300 hover:border-amber-400 hover:bg-amber-500/15'
+      : 'border-[#00ffcc]/40 bg-[#00ffcc]/12 text-[#00ffcc] hover:border-[#00ffcc] hover:bg-[#00ffcc]/20 hover:shadow-[0_0_24px_rgba(0,255,204,0.2)]';
+
   return (
     <button
       type="button"
       onClick={handleClick}
-      className={`group/dl inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#00ffcc]/40 bg-[#00ffcc]/12 px-3.5 py-2 font-mono text-xs font-semibold tracking-wider text-[#00ffcc] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00ffcc] hover:bg-[#00ffcc]/20 hover:shadow-[0_0_24px_rgba(0,255,204,0.2)] ${className}`}
+      className={`group/dl inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 hover:-translate-y-0.5 ${variantClasses} ${className}`}
     >
       <AnimatePresence initial={false}>
         {state === 'preparing' ? (

@@ -1,11 +1,8 @@
 export type AppReleaseId = 'devils-smartroom' | 'vaani' | 'flatmaates';
 
-export interface AppReleaseInfo {
-  id: AppReleaseId;
-  projectId: string;
-  appName: string;
-  platform: string;
-  format: 'APK';
+export interface AppReleaseChannel {
+  label: string;
+  packageId?: string;
   version: string;
   versionCode: number;
   releaseDate: string;
@@ -13,9 +10,30 @@ export interface AppReleaseInfo {
   buildType: string;
   apkPath: string;
   productionUrl: string;
+  sha256?: string;
+  status: 'Released' | 'Pending Release';
+  notes: string;
+}
+
+export interface AppReleaseInfo {
+  id: AppReleaseId;
+  projectId: string;
+  appName: string;
+  platform: string;
+  format: 'APK';
+  packageId?: string;
+  version: string;
+  versionCode: number;
+  releaseDate: string;
+  size: string;
+  buildType: string;
+  apkPath: string;
+  productionUrl: string;
+  sha256?: string;
   status: 'Released' | 'Pending Release';
   releaseNotes: string;
   notes: string;
+  betaTesting?: AppReleaseChannel;
 }
 
 const availableReleaseApks: readonly string[] =
@@ -70,18 +88,36 @@ export const appReleases: Record<AppReleaseId, AppReleaseInfo> = {
     appName: 'FlatMaates',
     platform: 'Android',
     format: 'APK',
+    packageId: 'com.flatmaates.flatmaates',
     version: '1.0.0',
-    versionCode: 1,
-    releaseDate: '2026-12-01',
-    size: '69.0 MB',
-    buildType: 'Release APK',
-    apkPath: '/released-apps/flatmaates/flatmaates.apk',
-    productionUrl: 'https://devantpal.in/released-apps/flatmaates/flatmaates.apk',
-    status: isReleaseApkPresent('/released-apps/flatmaates/flatmaates.apk')
+    versionCode: 2,
+    releaseDate: '2026-12-02',
+    size: '69.7 MB',
+    buildType: 'Production APK',
+    apkPath: '/released-apps/flatmaates/flatmaates-production.apk',
+    productionUrl: 'https://devantpal.in/released-apps/flatmaates/flatmaates-production.apk',
+    sha256: 'BC21366308257C32975AA862A53DAB7EC4E466710007C84E355B170ED938AF49',
+    status: isReleaseApkPresent('/released-apps/flatmaates/flatmaates-production.apk')
       ? 'Released'
       : 'Pending Release',
-    releaseNotes: 'Initial public release (v1.0.0, versionCode 1).',
-    notes: 'Signed Android Release APK hosted via /released-apps/flatmaates/flatmaates.apk.',
+    releaseNotes: 'Production release (v1.0.0, versionCode 2) alongside Beta Testing channel.',
+    notes: 'Main Production APK hosted via /released-apps/flatmaates/flatmaates-production.apk.',
+    betaTesting: {
+      label: 'Beta Testing',
+      packageId: 'com.flatmaates.flatmaates.test',
+      version: '1.0.0',
+      versionCode: 2,
+      releaseDate: '2026-12-02',
+      size: '69.7 MB',
+      buildType: 'Beta Testing APK',
+      apkPath: '/released-apps/flatmaates/flatmaates-testing.apk',
+      productionUrl: 'https://devantpal.in/released-apps/flatmaates/flatmaates-testing.apk',
+      sha256: 'FA92CB37F4B7856BBF0ED4AE7C6CE54C4B08418724FE96613D2B127B6814F4BF',
+      status: isReleaseApkPresent('/released-apps/flatmaates/flatmaates-testing.apk')
+        ? 'Released'
+        : 'Pending Release',
+      notes: 'Beta Testing APK (com.flatmaates.flatmaates.test) hosted via /released-apps/flatmaates/flatmaates-testing.apk.',
+    },
   },
 };
 

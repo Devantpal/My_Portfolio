@@ -43,8 +43,35 @@ export const DownloadsSection: React.FC = () => {
                   <span className="font-mono text-xs text-[#647aa0]">{dl.size}</span>
                 </div>
 
-                <div className="shrink-0">
-                  <DownloadButton title={app.title} download={dl} label="Download APK" />
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {dl.betaTesting ? (
+                    <>
+                      <div className="flex flex-col items-start gap-1 sm:items-end">
+                        <span className="font-mono text-[10px] tracking-wider text-[#00ffcc] uppercase">
+                          Production
+                        </span>
+                        <DownloadButton
+                          title={`${app.title} Production`}
+                          download={dl}
+                          label="Download APK"
+                          variant="primary"
+                        />
+                      </div>
+                      <div className="flex flex-col items-start gap-1 sm:items-end">
+                        <span className="font-mono text-[10px] tracking-wider text-amber-300 uppercase">
+                          Beta Testing
+                        </span>
+                        <DownloadButton
+                          title={`${app.title} Beta Testing`}
+                          download={dl.betaTesting}
+                          label="Download APK"
+                          variant="secondary"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <DownloadButton title={app.title} download={dl} label="Download APK" />
+                  )}
                 </div>
               </div>
             );
