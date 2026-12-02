@@ -12,7 +12,7 @@ export const projectsData: Project[] = [
     featured: true,
     status: 'ACTIVE DEVELOPMENT',
     githubUrl: 'https://github.com/Devantpal/Cloud_Security_labs',
-    screenshots: ['/images/projects/cloudshield.jpg'],
+    screenshots: ['/images/projects/enterprise-cloudshield.jpg'],
     description:
       'Infrastructure-first AWS cloud security environment provisioned with Terraform: segmented 2-AZ VPC networking, bastion-protected private EC2 workloads, least-privilege IAM roles, CloudWatch + SNS alerting, multi-region CloudTrail auditing, and VPC Flow Logs.',
     technologies: [
@@ -71,7 +71,7 @@ export const projectsData: Project[] = [
     featured: true,
     status: 'COMPLETED',
     githubUrl: 'https://github.com/Devantpal/Secure_Crypto_wallet',
-    screenshots: ['/images/projects/cloud-wallet.png', '/images/projects/cloud-wallet-2.png'],
+    screenshots: ['/images/projects/cloud-secure-wallet.jpg'],
     description:
       'A cloud-based digital document locker designed to securely and privately store documents/files in the cloud, with encryption applied to stored documents/files for additional security and privacy.',
     technologies: [
@@ -133,7 +133,7 @@ export const projectsData: Project[] = [
       { label: 'AI API Repo', url: 'https://github.com/Devantpal/heartlyf-ai-api' },
       { label: 'Vercel Mirror', url: 'https://heartlyf.vercel.app' },
     ],
-    screenshots: ['/images/projects/heartlyf.jpg', '/images/projects/heartlyf-detail.jpg'],
+    screenshots: ['/images/projects/heartlyf.jpg'],
     description:
       'Real-time IoT cardiac monitoring architecture streaming ESP32 sensor telemetry (MAX30102 + AD8232 ECG) over Wi-Fi into Firebase Realtime Database, Cloud Functions threshold monitoring, FastAPI analysis, and Telegram GPS alerts.',
     technologies: [
@@ -305,7 +305,7 @@ export const projectsData: Project[] = [
     featured: false,
     isMobileApp: true,
     status: 'COMPLETED',
-    screenshots: ['/images/projects/devils-room.png'],
+    screenshots: ['/images/projects/devils-smartroom.jpg'],
     download: {
       platform: appReleases['devils-smartroom'].platform,
       format: appReleases['devils-smartroom'].format,
@@ -372,7 +372,7 @@ export const projectsData: Project[] = [
     featured: false,
     isMobileApp: true,
     status: 'ACTIVE DEVELOPMENT',
-    screenshots: ['/images/projects/vaani.png'],
+    screenshots: ['/images/projects/vaani.jpg'],
     download: {
       platform: appReleases.vaani.platform,
       format: appReleases.vaani.format,
@@ -418,6 +418,7 @@ export const projectsData: Project[] = [
     featured: false,
     isMobileApp: true,
     status: 'COMPLETED',
+    screenshots: ['/images/projects/flatmaates.jpg'],
     download: {
       platform: appReleases.flatmaates.platform,
       format: appReleases.flatmaates.format,

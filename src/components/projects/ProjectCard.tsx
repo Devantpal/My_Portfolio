@@ -36,10 +36,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, compact = fal
         {previewImage ? (
           <img
             src={previewImage}
-            alt={`${project.title} preview`}
+            alt={`${project.title} logo`}
             loading="lazy"
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="h-full w-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.02]"
           />
         ) : (
           <div className="tech-grid-bg flex h-full w-full flex-col items-center justify-center p-6 text-center opacity-80">

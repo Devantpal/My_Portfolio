@@ -71,6 +71,23 @@ describe('Career positioning & public projects audit', () => {
       if (p.liveUrl) expect(isSafeExternalUrl(p.liveUrl)).toBe(true);
       if (p.githubUrl) expect(isSafeExternalUrl(p.githubUrl)).toBe(true);
       if (p.docsUrl) expect(isSafeExternalUrl(p.docsUrl)).toBe(true);
+      expect(p.screenshots).toBeDefined();
+      expect(p.screenshots!.length).toBeGreaterThanOrEqual(1);
+      expect(p.screenshots![0]).toMatch(/^\/images\/projects\/.+\.jpg$/);
+    }
+
+    const expectedLogos: Record<string, string> = {
+      'enterprise-cloudshield': '/images/projects/enterprise-cloudshield.jpg',
+      'cloud-secure-wallet': '/images/projects/cloud-secure-wallet.jpg',
+      heartlyf: '/images/projects/heartlyf.jpg',
+      'aarvi-ai': '/images/projects/aarvi-ai.jpg',
+      aerosaffron: '/images/projects/aerosaffron.jpg',
+      'devils-smartroom': '/images/projects/devils-smartroom.jpg',
+      vaani: '/images/projects/vaani.jpg',
+      flatmaates: '/images/projects/flatmaates.jpg',
+    };
+    for (const p of projectsData) {
+      expect(p.screenshots?.[0]).toBe(expectedLogos[p.id]);
     }
   });
 

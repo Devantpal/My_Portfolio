@@ -265,16 +265,20 @@ export const ProjectDetailPage: React.FC = () => {
                 failedImages[src] ? null : (
                   <div
                     key={src}
-                    className="overflow-hidden rounded-2xl border border-slate-800/85 bg-[#080d1a]"
+                    className="overflow-hidden rounded-2xl border border-slate-800/85 bg-[#050810] p-4"
                   >
                     <img
                       src={src}
-                      alt={`${project.title} screenshot ${idx + 1}`}
+                      alt={
+                        project.screenshots && project.screenshots.length > 1
+                          ? `${project.title} logo ${idx + 1}`
+                          : `${project.title} logo`
+                      }
                       loading="lazy"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [src]: true }))
                       }
-                      className="max-h-[460px] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                      className="mx-auto max-h-[380px] w-full object-contain transition-transform duration-500 hover:scale-[1.02]"
                     />
                   </div>
                 )
