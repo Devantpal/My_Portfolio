@@ -16,6 +16,17 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/flatmaates/privacy-policy",
+      "destination": "/flatmaates/privacy-policy/index.html"
+    },
+    {
+      "source": "/flatmaates/privacy-policy/",
+      "destination": "/flatmaates/privacy-policy/index.html"
+    },
+    {
+      "source": "/((?!flatmaates/privacy-policy).*)",
+      "destination": "/index.html"
+    }
   ]
 }
